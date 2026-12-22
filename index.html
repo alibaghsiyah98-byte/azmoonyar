@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون‌یار</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,sans-serif;
+ background:#eef2f8;
+ color:#17233b;
+}
+header{
+ background:#173b70;
+ color:white;
+ text-align:center;
+ padding:25px 10px;
+}
+header h1{margin:0 0 8px}
+.container{
+ max-width:750px;
+ margin:25px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 3px 15px #0001;
+}
+.info{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-bottom:20px;
+ color:#24528c;
+}
+.question{
+ font-size:19px;
+ line-height:2;
+ font-weight:bold;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:right;
+ padding:14px;
+ margin:12px 0;
+ border:1px solid #ccd5e2;
+ border-radius:10px;
+ background:#f8fafc;
+ font-family:inherit;
+ font-size:16px;
+ cursor:pointer;
+}
+.option.selected{
+ background:#dceaff;
+ border:2px solid #2466b5;
+}
+button.action{
+ padding:12px 22px;
+ border:0;
+ border-radius:9px;
+ background:#2466b5;
+ color:white;
+ font-family:inherit;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px;
+}
+button.finish{background:#16834c}
+button:disabled{opacity:.4;cursor:not-allowed}
+#result{
+ display:none;
+ text-align:center;
+ margin-top:20px;
+ padding:20px;
+ background:#e4f5eb;
+ border-radius:12px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>آزمون‌یار</h1>
+<div>سامانه آزمون‌های چهارگزینه‌ای</div>
+</header>
+
+<div class="container">
+<div class="card">
+<div class="info">
+<strong>آزمون فیزیک دوازدهم</strong>
+<strong id="timer">زمان: ۱۰:۰۰</strong>
+</div>
+
+<div id="progress"></div>
+<div class="question" id="question"></div>
+<div id="options"></div>
+
+<div style="text-align:center;margin-top:20px">
+<button class="action" id="prev" onclick="move(-1)">قبلی</button>
+<button class="action" id="next" onclick="move(1)">بعدی</button>
+<button class="action finish" onclick="finish()">پایان آزمون</button>
+</div>
+
+<div id="result"></div>
+</div>
+</div>
+
+<script>
+const questions=[
+{
+q:"سرعت متوسط برابر است با:",
+o:["مسافت تقسیم بر زمان","تغییر مکان تقسیم بر زمان","شتاب ضربدر زمان","جرم تقسیم بر زمان"],
+a:1
+},
+{
+q:"یکای شتاب در دستگاه SI چیست؟",
+o:["متر بر ثانیه","متر بر ثانیه مربع","کیلومتر بر ساعت","نیوتون"],
+a:1
+},
+{
+q:"اگر جسمی با سرعت ثابت حرکت کند، شتاب آن چقدر است؟",
+o:["صفر","یک","ثابت و غیرصفر","نامحدود"],
+a:0
+},
+{
+q:"شیب نمودار مکان ـ زمان نشان‌دهنده چیست؟",
+o:["شتاب","نیرو","سرعت","جرم"],
+a:2
+},
+{
+q:"در سقوط آزاد و با صرف‌نظر از مقاومت هوا، شتاب جسم چیست؟",
+o:["صفر","شتاب گرانش","سرعت اولیه","جرم جسم"],
+a:1
+}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(-1);
+let remaining=600;
+let ended=false;
+
+function show(){
+ let q=questions[current];
+ document.getElementById("progress").innerText=
+ "سؤال "+(current+1)+" از "+questions.length;
+ document.getElementById("question").innerText=q.q;
+ let box=document.getElementById("options");
+ box.innerHTML="";
+ q.o.forEach((option,i)=>{
+  let b=document.createElement("button");
+  b.className="option"+(answers[current]===i?" selected":"");
+  b.innerText=["الف) ","ب) ","ج) ","د) "][i]+option;
+  b.onclick=()=>{
+   if(ended)return;
+   answers[current]=i;
+   show();
+  };
+  box.appendChild(b);
+ });
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function move(step){
+ if(ended)return;
+ current=Math.max(0,Math.min(questions.length-1,current+step));
+ show();
+}
+
+function finish(){
+ if(ended)return;
+ ended=true;
+ clearInterval(clock);
+ let correct=0,wrong=0,empty=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===-1)empty++;
+  else if(answers[i]===q.a)correct++;
+  else wrong++;
+ });
+ let percent=Math.round(correct/questions.length*100);
+ let result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=
+ "<h2>کارنامه آزمون</h2>"+
+ "<p>پاسخ صحیح: "+correct+"</p>"+
+ "<p>پاسخ غلط: "+wrong+"</p>"+
+ "<p>بدون پاسخ: "+empty+"</p>"+
+ "<h2>درصد: "+percent+"٪</h2>";
+ document.querySelectorAll(".option,.action").forEach(b=>b.disabled=true);
+}
+
+const clock=setInterval(()=>{
+ if(ended)return;
+ remaining--;
+ let m=Math.floor(remaining/60);
+ let s=remaining%60;
+ document.getElementById("timer").innerText=
+ "زمان: "+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ if(remaining<=0)finish();
+},1000);
+
+show();
+</script>
+</body>
+</html>
