@@ -4,297 +4,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آزمون‌یار | آزمون فیزیک</title>
+<title>آزمون‌یار فیزیک دوازدهم</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Tahoma,sans-serif;
- background:#eef2f8;
- color:#17233b;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#eef3f8;color:#203047;
+ margin:0;padding:18px;line-height:2
 }
-header{
- background:#173b70;
- color:white;
- text-align:center;
- padding:24px 12px;
-}
-header h1{margin:0 0 10px}
-header p{margin:0;font-size:14px}
 .container{
- max-width:900px;
- margin:25px auto;
- padding:12px;
+ max-width:850px;margin:20px auto;background:white;
+ padding:25px;border-radius:16px;
+ box-shadow:0 4px 18px #0001
 }
-.card{
- background:white;
- padding:22px;
- border-radius:15px;
- box-shadow:0 3px 15px #0001;
- margin-bottom:18px;
-}
-h2{color:#173b70}
+h1,h2{text-align:center;color:#174b78}
+.subtitle{text-align:center;color:#60758a}
 button{
- font-family:inherit;
- cursor:pointer;
+ border:0;border-radius:8px;padding:11px 20px;
+ cursor:pointer;font-family:inherit;font-size:15px;
+ background:#1769aa;color:white;margin:4px
 }
-.action{
- padding:12px 20px;
- border:0;
- border-radius:9px;
- background:#2466b5;
- color:white;
- font-size:15px;
- margin:4px;
-}
-.action:disabled{
- opacity:.4;
- cursor:not-allowed;
-}
-.green{background:#16834c}
-.gray{background:#64748b}
-.intro{text-align:center;line-height:2}
-.intro ul{text-align:right;line-height:2.3}
+button:disabled{opacity:.4;cursor:not-allowed}
+.green{background:#218653}
+.orange{background:#e58b24}
+.gray{background:#657786}
+.red{background:#c83c3c}
+.hidden{display:none}
 .info{
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:12px;
- margin-bottom:18px;
-}
-.info span{
- background:#eaf1fa;
- padding:10px 13px;
- border-radius:8px;
- color:#173b70;
- font-weight:bold;
-}
-#timer{color:#b42318}
-.progress{
- height:9px;
- background:#e3e8ef;
- border-radius:10px;
- overflow:hidden;
- margin:12px 0 20px;
-}
-#progressBar{
- height:100%;
- width:0;
- background:#16834c;
+ display:flex;justify-content:space-between;flex-wrap:wrap;
+ background:#edf5fc;padding:12px;border-radius:9px;
+ margin-bottom:18px
 }
 .question{
- font-size:19px;
- font-weight:bold;
- line-height:2.1;
- margin:15px 0;
+ background:#f7f9fc;padding:18px;border-radius:10px;
+ font-size:17px;font-weight:bold;margin:15px 0
 }
 .option{
- display:block;
- width:100%;
- text-align:right;
- padding:14px;
- margin:11px 0;
- border:1px solid #ccd5e2;
- border-radius:10px;
- background:#f8fafc;
- font-size:16px;
- line-height:1.8;
+ display:block;padding:11px;margin:9px 0;
+ border:1px solid #d5dfe8;border-radius:8px;
+ cursor:pointer;background:white
 }
-.option.selected{
- background:#dceaff;
- border:2px solid #2466b5;
-}
-.option:disabled{cursor:default;color:#17233b}
+.option:hover{background:#edf5fc}
+.option input{margin-left:10px}
 .controls{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:6px;
- margin-top:20px;
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;margin-top:20px
 }
-.nav-grid{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:8px;
-}
-.nav-btn{
- border:1px solid #ccd5e2;
- background:#f8fafc;
- padding:12px 5px;
- border-radius:8px;
- font-size:15px;
-}
-.nav-btn.done{background:#dcefe4;border-color:#16834c}
-.nav-btn.marked{border:2px solid #e2a400}
-.nav-btn.current{outline:3px solid #2466b5}
-.legend{
- display:flex;
- flex-wrap:wrap;
- gap:15px;
- font-size:13px;
- color:#596579;
- margin-bottom:15px;
-}
-#examPanel,#resultPanel{display:none}
-.mark-info{
- color:#9a6700;
- font-size:14px;
- margin-top:12px;
-}
-.result-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin:20px 0;
-}
-.result-box{
- padding:15px 7px;
- border-radius:10px;
- background:#eef3fa;
- text-align:center;
- line-height:2;
-}
-.result-box strong{
- display:block;
- font-size:24px;
- color:#173b70;
-}
-.percent{
- text-align:center;
- background:#e4f5eb;
- padding:20px;
- border-radius:12px;
-}
-.percent strong{
- display:block;
- font-size:36px;
- color:#16834c;
- margin:10px;
+#timer{font-weight:bold;color:#c0392b}
+.result{
+ background:#edf5fc;padding:18px;border-radius:10px;
+ text-align:center;margin:15px 0
 }
 .review-item{
- border:1px solid #d8e0ea;
- border-radius:10px;
- padding:14px;
- margin:12px 0;
- line-height:2;
+ border:1px solid #dce4ec;border-radius:10px;
+ padding:14px;margin:12px 0
 }
-.correct{color:#16834c;font-weight:bold}
-.wrong{color:#b42318;font-weight:bold}
-.explanation{
- background:#f0f5fc;
- padding:12px;
- border-radius:8px;
- margin-top:10px;
-}
-@media(max-width:600px){
- .card{padding:16px}
- .question{font-size:17px}
- .result-grid{grid-template-columns:1fr}
- .option{font-size:15px}
-}
+.correct{color:#16803c;font-weight:bold}
+.wrong{color:#c0392b;font-weight:bold}
+.explanation{background:#f2f7f2;padding:10px;border-radius:8px}
 @media print{
- header,#resultActions{display:none}
- body{background:white}
- .container{max-width:100%}
- .card{box-shadow:none}
+ body{background:white;padding:0}
+ .container{box-shadow:none}
+ button{display:none!important}
 }
 </style>
 </head>
 <body>
-
-<header>
-<h1>آزمون‌یار</h1>
-<p>سامانه آزمون‌های آزمایشی و کنکور</p>
-</header>
-
 <div class="container">
 
-<div class="card intro" id="startPanel">
-<h2>آزمون فیزیک دوازدهم</h2>
-<h3>فصل اول: حرکت</h3>
-<p>به آزمون آزمایشی خوش آمدید.</p>
-<ul>
-<li>تعداد سؤالات: ۱۵ سؤال چهارگزینه‌ای</li>
-<li>مدت آزمون: ۲۰ دقیقه</li>
-<li>هر پاسخ صحیح: ۳ امتیاز</li>
-<li>هر پاسخ غلط: ۱ امتیاز منفی</li>
-<li>هر سؤال بدون پاسخ: صفر امتیاز</li>
-<li>امکان بازگشت و علامت‌گذاری سؤالات وجود دارد.</li>
-</ul>
-<p>با انتخاب گزینه شروع آزمون، زمان‌سنج فعال می‌شود.</p>
-<button class="action green" onclick="startExam()">شروع آزمون</button>
+<div id="startPage">
+<h1>آزمون‌یار فیزیک دوازدهم</h1>
+<h2>آزمون فصل حرکت</h2>
+<p class="subtitle">آزمون چهارگزینه‌ای در سبک کنکور سراسری</p>
+<div class="result">
+<p>تعداد سؤال: ۱۵</p>
+<p>زمان آزمون: ۲۰ دقیقه</p>
+<p>پاسخ صحیح: ۳+ امتیاز | پاسخ غلط: ۱- امتیاز</p>
+<p>پاسخ بدون انتخاب: صفر امتیاز</p>
+</div>
+<p>پس از شروع آزمون، زمان‌سنج فعال می‌شود.</p>
+<div style="text-align:center">
+<button class="green" onclick="startExam()">شروع آزمون</button>
+</div>
 </div>
 
-<div id="examPanel">
-
-<div class="card">
+<div id="examPage" class="hidden">
+<h2>آزمون فصل حرکت</h2>
 <div class="info">
-<span>فیزیک دوازدهم | حرکت</span>
-<span id="timer">۲۰:۰۰</span>
-<span id="progressText">سؤال ۱ از ۱۵</span>
+<span>سؤال: <b id="questionNumber"></b> از ۱۵</span>
+<span>زمان باقی‌مانده: <b id="timer">۲۰:۰۰</b></span>
 </div>
 
-<div class="progress">
-<div id="progressBar"></div>
-</div>
-
-<div class="question" id="questionText"></div>
-
+<div id="questionText" class="question"></div>
 <div id="options"></div>
 
-<div class="mark-info" id="markText"></div>
-
 <div class="controls">
-<button class="action gray" onclick="move(-1)">قبلی</button>
-<button class="action" onclick="move(1)">بعدی</button>
-<button class="action" id="markButton" onclick="toggleMark()">علامت‌گذاری برای بررسی</button>
-<button class="action green" onclick="finishExam()">پایان آزمون</button>
+<button class="gray" id="prevBtn" onclick="previousQuestion()">قبلی</button>
+<button class="orange" onclick="toggleMark()">علامت‌گذاری</button>
+<button id="nextBtn" onclick="nextQuestion()">بعدی</button>
+</div>
+<p id="markStatus" style="text-align:center;color:#b87916"></p>
+<div style="text-align:center;margin-top:20px">
+<button class="red" onclick="finishExam()">پایان آزمون و مشاهده کارنامه</button>
 </div>
 </div>
 
-<div class="card">
-<h3>فهرست سؤالات</h3>
-<div class="legend">
-<span>🟩 پاسخ داده شده</span>
-<span>🟨 علامت‌گذاری شده</span>
-<span>🔵 سؤال فعلی</span>
+<div id="resultPage" class="hidden">
+<h2>کارنامه آزمون</h2>
+<div class="result">
+<h3 id="score"></h3>
+<p id="correctCount"></p>
+<p id="wrongCount"></p>
+<p id="blankCount"></p>
+<p id="percent"></p>
 </div>
-<div class="nav-grid" id="questionNav"></div>
-</div>
-
-</div>
-
-<div class="card" id="resultPanel">
-<h2 style="text-align:center">کارنامه آزمون</h2>
-<p id="candidateResult" style="text-align:center"></p>
-
-<div class="result-grid">
-<div class="result-box">
-پاسخ صحیح
-<strong id="correctCount">۰</strong>
-</div>
-<div class="result-box">
-پاسخ غلط
-<strong id="wrongCount">۰</strong>
-</div>
-<div class="result-box">
-بدون پاسخ
-<strong id="emptyCount">۰</strong>
-</div>
-</div>
-
-<div class="percent">
-درصد نهایی با نمره منفی
-<strong id="percentage">۰٪</strong>
-<span id="scoreDetail"></span>
-</div>
-
-<h3>پاسخ‌نامه تشریحی</h3>
+<h2>پاسخ‌نامه تشریحی</h2>
 <div id="review"></div>
-
-<div id="resultActions" class="controls">
-<button class="action" onclick="window.print()">چاپ کارنامه</button>
-<button class="action green" onclick="location.reload()">آزمون مجدد</button>
+<div class="controls" id="resultActions">
+<button onclick="window.print()">چاپ کارنامه</button>
+<button class="green" onclick="location.reload()">آزمون مجدد</button>
 </div>
 </div>
 
@@ -302,401 +130,193 @@ button{
 
 <script>
 const questions=[
-
 {
 q:"۱. مکان یک متحرک برحسب زمان به صورت x=4+3t (SI) داده شده است. سرعت متحرک چقدر است؟",
 o:["۴ متر بر ثانیه","۳ متر بر ثانیه","۷ متر بر ثانیه","صفر"],
 a:1,
-e:"در رابطه مکان ـ زمان خطی x=x0+vt، ضریب زمان نشان‌دهنده سرعت است. بنابراین سرعت برابر ۳ متر بر ثانیه است."
+e:"در رابطه مکان ـ زمان خطی x=x₀+vt، ضریب زمان نشان‌دهنده سرعت است. بنابراین سرعت برابر ۳ متر بر ثانیه است."
 },
-
 {
 q:"۲. مکان اولیه جسم ۲ متر و مکان نهایی آن ۱۴ متر است. تغییر مکان جسم چقدر است؟",
 o:["۱۶ متر","۱۲ متر","۷ متر","۲۸ متر"],
 a:1,
-e:"تغییر مکان برابر مکان نهایی منهای مکان اولیه است: ۱۴-۲=۱۲ متر."
+e:"تغییر مکان برابر مکان نهایی منهای مکان اولیه است: ۱۴−۲=۱۲ متر."
 },
-
 {
-q:"۳. متحرکی در مدت ۲۰ ثانیه مسافتی برابر ۱۰۰ متر طی می‌کند. تندی متوسط آن چقدر است؟",
-o:["۲ متر بر ثانیه","۴ متر بر ثانیه","۵ متر بر ثانیه","۱۰ متر بر ثانیه"],
-a:2,
-e:"تندی متوسط از تقسیم مسافت کل بر زمان کل به دست می‌آید: ۱۰۰ تقسیم بر ۲۰ برابر ۵ متر بر ثانیه."
-},
-
-{
-q:"۴. مکان متحرکی برحسب زمان به صورت x=2t²+3t داده شده است. سرعت لحظه‌ای آن در زمان ۲ ثانیه چقدر است؟",
-o:["۷ متر بر ثانیه","۸ متر بر ثانیه","۱۱ متر بر ثانیه","۱۳ متر بر ثانیه"],
-a:2,
-e:"سرعت لحظه‌ای مشتق مکان نسبت به زمان است: v=4t+3. با قرار دادن t=2، سرعت برابر ۱۱ متر بر ثانیه می‌شود."
-},
-
-{
-q:"۵. شیب نمودار مکان ـ زمان نشان‌دهنده کدام کمیت فیزیکی است؟",
-o:["شتاب","سرعت","نیرو","جرم"],
+q:"۳. نمودار سرعت ـ زمان متحرکی شامل یک مثلث با قاعده ۶ ثانیه و ارتفاع ۱۲ متر بر ثانیه و یک مستطیل با طول ۴ ثانیه و ارتفاع ۶ متر بر ثانیه است. جابه‌جایی کل چقدر است؟",
+o:["۴۸ متر","۶۰ متر","۷۲ متر","۹۶ متر"],
 a:1,
-e:"شیب نمودار مکان ـ زمان برابر تغییر مکان تقسیم بر تغییر زمان است و سرعت متوسط را نشان می‌دهد. در حد یک بازه بسیار کوچک، سرعت لحظه‌ای به دست می‌آید."
+e:"جابه‌جایی برابر مساحت زیر نمودار سرعت ـ زمان است: مساحت مثلث ۳۶ متر و مساحت مستطیل ۲۴ متر است. مجموع برابر ۶۰ متر می‌شود."
 },
-
 {
-q:"۶. مساحت علامت‌دار زیر نمودار سرعت ـ زمان نشان‌دهنده چیست؟",
-o:["شتاب متوسط","تغییر مکان","تندی متوسط","نیروی وارد بر جسم"],
+q:"۴. مکان متحرکی برحسب زمان از رابطه x=12+8t−2t² به دست می‌آید. متحرک در چه زمانی تغییر جهت می‌دهد؟",
+o:["۱ ثانیه","۲ ثانیه","۴ ثانیه","۸ ثانیه"],
 a:1,
-e:"مساحت علامت‌دار زیر نمودار سرعت ـ زمان برابر انتگرال سرعت نسبت به زمان و در نتیجه برابر تغییر مکان است."
+e:"سرعت مشتق مکان است: v=8−4t. در لحظه تغییر جهت، سرعت صفر می‌شود؛ پس ۸−۴t=۰ و t=۲ ثانیه."
 },
-
 {
-q:"۷. سرعت اولیه متحرکی ۴ متر بر ثانیه و شتاب ثابت آن ۲ متر بر مجذور ثانیه است. سرعت آن پس از ۳ ثانیه چقدر است؟",
-o:["۶ متر بر ثانیه","۸ متر بر ثانیه","۱۰ متر بر ثانیه","۱۲ متر بر ثانیه"],
+q:"۵. خودرویی با سرعت اولیه ۲۰ متر بر ثانیه حرکت می‌کند و با شتاب ثابت ۲− متر بر مجذور ثانیه ترمز می‌کند. مسافت توقف چقدر است؟",
+o:["۵۰ متر","۱۰۰ متر","۱۵۰ متر","۲۰۰ متر"],
+a:1,
+e:"از رابطه v²=v₀²+2aΔx استفاده می‌کنیم. با قرار دادن سرعت نهایی صفر، داریم: ۰=۴۰۰−۴Δx؛ بنابراین مسافت توقف ۱۰۰ متر است."
+},
+{
+q:"۶. سنگی از حالت سکون از ارتفاعی رها می‌شود و پس از ۴ ثانیه به زمین می‌رسد. با فرض g=10 m/s²، ارتفاع چقدر است؟",
+o:["۲۰ متر","۴۰ متر","۸۰ متر","۱۶۰ متر"],
 a:2,
-e:"از رابطه v=v0+at استفاده می‌کنیم: v=4+(2×3)=10 متر بر ثانیه."
+e:"در سقوط آزاد از حالت سکون: h=½gt². بنابراین h=½×۱۰×۱۶=۸۰ متر."
 },
-
 {
-q:"۸. جسمی از حال سکون با شتاب ثابت ۳ متر بر مجذور ثانیه حرکت می‌کند. جابه‌جایی آن پس از ۴ ثانیه چقدر است؟",
-o:["۱۲ متر","۱۸ متر","۲۴ متر","۴۸ متر"],
+q:"۷. دو خودرو هم‌زمان از دو نقطه با فاصله ۲۰۰ متر، در جهت یکدیگر حرکت می‌کنند. سرعت آن‌ها به‌ترتیب ۱۲ و ۸ متر بر ثانیه است. پس از چند ثانیه به هم می‌رسند؟",
+o:["۵ ثانیه","۸ ثانیه","۱۰ ثانیه","۲۰ ثانیه"],
 a:2,
-e:"از رابطه Δx=v0t+½at² استفاده می‌کنیم. چون سرعت اولیه صفر است: Δx=½×3×16=24 متر."
+e:"سرعت نزدیک‌شدن برابر مجموع سرعت‌هاست: ۱۲+۸=۲۰ متر بر ثانیه. زمان ملاقات برابر ۲۰۰÷۲۰=۱۰ ثانیه است."
 },
-
 {
-q:"۹. متحرکی با سرعت مثبت ۵ متر بر ثانیه و شتاب منفی ۲ متر بر مجذور ثانیه حرکت می‌کند. در همان لحظه تندی آن چه تغییری می‌کند؟",
-o:["افزایش می‌یابد","کاهش می‌یابد","ثابت می‌ماند","صفر می‌شود"],
+q:"۸. متحرکی از مکان ۱۰ متر شروع به حرکت می‌کند و پس از ۵ ثانیه به مکان ۵۰ متر می‌رسد. جابه‌جایی آن چقدر است؟",
+o:["۱۰ متر","۴۰ متر","۵۰ متر","۶۰ متر"],
 a:1,
-e:"سرعت و شتاب در جهت مخالف یکدیگرند؛ بنابراین در آن لحظه اندازه سرعت یا تندی کاهش می‌یابد."
+e:"جابه‌جایی برابر مکان نهایی منهای مکان اولیه است: ۵۰−۱۰=۴۰ متر."
 },
-
 {
-q:"۱۰. جسمی از حال سکون در نزدیکی سطح زمین سقوط آزاد می‌کند. با فرض g=10 متر بر مجذور ثانیه، پس از ۲ ثانیه چه مسافتی طی می‌کند؟",
-o:["۱۰ متر","۱۵ متر","۲۰ متر","۴۰ متر"],
+q:"۹. در نمودار مکان ـ زمان یک متحرک، مکان از ۵ متر در زمان ۲ ثانیه به ۲۱ متر در زمان ۶ ثانیه می‌رسد. سرعت متوسط در این بازه چقدر است؟",
+o:["۲ متر بر ثانیه","۳ متر بر ثانیه","۴ متر بر ثانیه","۶ متر بر ثانیه"],
 a:2,
-e:"در سقوط آزاد از رابطه h=½gt² استفاده می‌کنیم: h=½×10×4=20 متر."
+e:"سرعت متوسط برابر تغییر مکان تقسیم بر زمان سپری‌شده است: (۲۱−۵)÷(۶−۲)=۴ متر بر ثانیه."
 },
-
 {
-q:"۱۱. در پرتاب عمودی یک جسم به سمت بالا، در بالاترین نقطه مسیر کدام عبارت درست است؟",
-o:["سرعت و شتاب هر دو صفرند","سرعت صفر و شتاب رو به پایین است","سرعت رو به بالا و شتاب صفر است","سرعت و شتاب هر دو رو به بالا هستند"],
-a:1,
-e:"در بالاترین نقطه سرعت لحظه‌ای صفر است، اما شتاب گرانش همچنان رو به پایین و برابر g است."
-},
-
-{
-q:"۱۲. متحرکی با سرعت ثابت منفی ۴ متر بر ثانیه به مدت ۳ ثانیه حرکت می‌کند. تغییر مکان آن چقدر است؟",
-o:["۱۲ متر","منفی ۱۲ متر","۷ متر","منفی ۷ متر"],
-a:1,
-e:"در حرکت با سرعت ثابت، تغییر مکان برابر v×t است: (−4)×3=−12 متر."
-},
-
-{
-q:"۱۳. جسمی از مبدأ حرکت می‌کند و پس از مدتی دوباره به همان نقطه بازمی‌گردد. سرعت متوسط کل آن چقدر است؟",
-o:["صفر","مثبت","منفی","برابر تندی متوسط"],
+q:"۱۰. متحرکی در مسیر مستقیم ابتدا ۳۰ متر در جهت مثبت و سپس ۲۵ متر در جهت منفی حرکت می‌کند. اندازه جابه‌جایی کل چقدر است؟",
+o:["۵ متر","۲۵ متر","۵۵ متر","۶۰ متر"],
 a:0,
-e:"سرعت متوسط برابر تغییر مکان تقسیم بر زمان کل است. چون جسم به نقطه شروع بازگشته، تغییر مکان صفر است؛ پس سرعت متوسط صفر می‌شود."
+e:"با در نظر گرفتن جهت‌ها، جابه‌جایی برابر ۳۰−۲۵=۵ متر در جهت مثبت است."
 },
-
 {
-q:"۱۴. شتاب متوسط یک متحرک از کدام رابطه به دست می‌آید؟",
-o:["تغییر مکان تقسیم بر زمان","تغییر سرعت تقسیم بر زمان","سرعت ضربدر زمان","مسافت تقسیم بر زمان"],
-a:1,
-e:"شتاب متوسط برابر تغییر بردار سرعت تقسیم بر مدت زمان تغییر سرعت است."
-},
-
-{
-q:"۱۵. در حرکت با سرعت ثابت روی خط راست، نمودار مکان ـ زمان چه شکلی دارد؟",
-o:["خط راست با شیب ثابت","سهمی","خط افقی در همه حالات","دایره"],
-a:0,
-e:"در حرکت با سرعت ثابت، مکان تابعی خطی از زمان است؛ بنابراین نمودار مکان ـ زمان خطی با شیب ثابت خواهد بود."
-}
-
-const questions=[
-
-{
-q:"۱. مکان متحرکی در SI از رابطه x=2+12t-2t² به دست می‌آید. سرعت لحظه‌ای متحرک در لحظه t=2s چند متر بر ثانیه است؟",
-o:["۴","۸","۱۲","۱۶"],
-a:0,
-e:"سرعت برابر مشتق مکان نسبت به زمان است: v=12-4t. با قرار دادن t=2، سرعت برابر ۴ متر بر ثانیه می‌شود."
-},
-
-{
-q:"۲. متحرکی در ۵ ثانیه، ۳۰ متر در جهت مثبت محور حرکت می‌کند و سپس در ۲ ثانیه، ۱۰ متر به عقب برمی‌گردد. اندازه سرعت متوسط آن در کل حرکت چقدر است؟",
-o:["۲۰/۷ متر بر ثانیه","۴ متر بر ثانیه","۳۰/۷ متر بر ثانیه","۵ متر بر ثانیه"],
-a:0,
-e:"جابجایی کل برابر ۳۰-۱۰=۲۰ متر و زمان کل ۷ ثانیه است. اندازه سرعت متوسط برابر ۲۰ تقسیم بر ۷ متر بر ثانیه است."
-},
-
-{
-q:"۳. نمودار سرعت ـ زمان متحرکی از صفر تا ۸ ثانیه، خطی از صفر تا ۱۲ متر بر ثانیه افزایش می‌یابد و سپس به مدت ۴ ثانیه روی مقدار ۱۲ ثابت می‌ماند. جابه‌جایی کل چقدر است؟",
-o:["۴۸ متر","۷۲ متر","۹۶ متر","۱۴۴ متر"],
+q:"۱۱. جسمی با سرعت اولیه صفر از ارتفاعی سقوط می‌کند. اگر زمان سقوط ۳ ثانیه و g=10 m/s² باشد، ارتفاع سقوط چقدر است؟",
+o:["۱۵ متر","۳۰ متر","۴۵ متر","۹۰ متر"],
 a:2,
-e:"جابجایی برابر مساحت زیر نمودار سرعت ـ زمان است. مساحت مثلث اول: ۱/۲×۸×۱۲=۴۸ و مساحت مستطیل دوم: ۴×۱۲=۴۸ متر. مجموع برابر ۹۶ متر است."
+e:"از رابطه h=½gt² استفاده می‌کنیم: h=½×۱۰×۹=۴۵ متر."
 },
-
 {
-q:"۴. مکان متحرکی برحسب زمان از رابطه x=5+4t-t² داده شده است. در چه زمانی جهت حرکت متحرک تغییر می‌کند؟",
-o:["۱ ثانیه","۲ ثانیه","۳ ثانیه","۴ ثانیه"],
+q:"۱۲. متحرکی در مدت ۴ ثانیه از مکان ۲۰ متر به مکان ۸ متر می‌رود. سرعت متوسط آن چقدر است؟",
+o:["۳ متر بر ثانیه","۳− متر بر ثانیه","۷ متر بر ثانیه","۱۲− متر بر ثانیه"],
 a:1,
-e:"سرعت v=4-2t است. تغییر جهت در لحظه‌ای رخ می‌دهد که سرعت صفر شود؛ بنابراین 4-2t=0 و t=2s."
+e:"سرعت متوسط برابر (۸−۲۰)÷۴ است؛ بنابراین سرعت متوسط ۳− متر بر ثانیه خواهد بود."
 },
-
 {
-q:"۵. خودرویی با سرعت ۲۰ متر بر ثانیه حرکت می‌کند و با شتاب ثابت ۲- متر بر مجذور ثانیه ترمز می‌کند. مسافت توقف خودرو چقدر است؟",
-o:["۵۰ متر","۸۰ متر","۱۰۰ متر","۲۰۰ متر"],
-a:2,
-e:"از رابطه v²=v0²+2aΔx استفاده می‌کنیم. در لحظه توقف v=0 است. پس 0=400-4Δx و مسافت توقف ۱۰۰ متر می‌شود."
-},
-
-{
-q:"۶. جسمی از ارتفاع ۸۰ متری بدون سرعت اولیه رها می‌شود. با فرض g=10m/s²، مدت سقوط تا رسیدن به زمین چقدر است؟",
-o:["۲ ثانیه","۴ ثانیه","۶ ثانیه","۸ ثانیه"],
-a:1,
-e:"از رابطه h=1/2 gt² استفاده می‌کنیم. 80=5t²، بنابراین t²=16 و زمان سقوط ۴ ثانیه است."
-},
-
-{
-q:"۷. دو خودرو در یک مسیر مستقیم با فاصله ۳۰۰ متر از یکدیگر، به سوی هم حرکت می‌کنند. سرعت آن‌ها به‌ترتیب ۲۰ و ۱۰ متر بر ثانیه است. پس از چند ثانیه به هم می‌رسند؟",
-o:["۵ ثانیه","۱۰ ثانیه","۱۵ ثانیه","۲۰ ثانیه"],
-a:1,
-e:"سرعت نزدیک‌شدن دو خودرو برابر مجموع سرعت‌ها یعنی ۳۰ متر بر ثانیه است. زمان ملاقات برابر 300/30=10 ثانیه است."
-},
-
-{
-q:"۸. سرعت متحرکی در لحظه صفر برابر ۴ و در لحظه ۵ ثانیه برابر ۱۲ متر بر ثانیه است. اگر شتاب ثابت باشد، جابه‌جایی آن در این مدت چقدر است؟",
-o:["۲۰ متر","۳۰ متر","۴۰ متر","۶۰ متر"],
-a:2,
-e:"در شتاب ثابت، سرعت متوسط برابر میانگین سرعت ابتدا و انتهاست: (4+12)/2=8. جابه‌جایی برابر 8×5=40 متر است."
-},
-
-{
-q:"۹. در نمودار مکان ـ زمان، مکان متحرک در بازه زمانی صفر تا ۴ ثانیه از ۲ متر به ۱۸ متر می‌رسد. اگر نمودار در این بازه خط راست باشد، سرعت متحرک چقدر است؟",
-o:["۲ متر بر ثانیه","۴ متر بر ثانیه","۵ متر بر ثانیه","۸ متر بر ثانیه"],
-a:1,
-e:"شیب نمودار مکان ـ زمان برابر سرعت است. بنابراین v=(18-2)/(4-0)=4 متر بر ثانیه."
-},
-
-{
-q:"۱۰. متحرکی از حالت سکون با شتاب ثابت ۲ متر بر مجذور ثانیه به مدت ۵ ثانیه حرکت می‌کند و سپس ۳ ثانیه با سرعت ثابت ادامه مسیر می‌دهد. جابه‌جایی کل چقدر است؟",
-o:["۲۵ متر","۴۰ متر","۵۵ متر","۶۵ متر"],
-a:2,
-e:"در ۵ ثانیه اول جابه‌جایی برابر 1/2×2×25=25 متر و سرعت نهایی ۱۰ متر بر ثانیه است. در ۳ ثانیه بعد ۳۰ متر می‌پیماید. مجموع ۵۵ متر است."
-},
-
-{
-q:"۱۱. جسمی با سرعت اولیه ۳۰ متر بر ثانیه به طور قائم رو به بالا پرتاب می‌شود. با فرض g=10m/s²، بیشترین ارتفاع آن از نقطه پرتاب چقدر است؟",
-o:["۳۰ متر","۴۰ متر","۴۵ متر","۹۰ متر"],
-a:2,
-e:"در بالاترین نقطه سرعت صفر است. از رابطه v²=v0²-2gh استفاده می‌کنیم: 0=900-20h. پس h=45 متر."
-},
-
-{
-q:"۱۲. مکان متحرکی از رابطه x=t³-6t²+9t به دست می‌آید. سرعت متحرک در لحظه t=2s چقدر است؟",
-o:["۳- متر بر ثانیه","صفر","۳ متر بر ثانیه","۹ متر بر ثانیه"],
+q:"۱۳. خودرویی نصف مسافت را با سرعت ۲۰ و نصف دیگر را با سرعت ۳۰ متر بر ثانیه می‌پیماید. تندی متوسط آن چقدر است؟",
+o:["۲۴ متر بر ثانیه","۲۵ متر بر ثانیه","۲۶ متر بر ثانیه","۳۰ متر بر ثانیه"],
 a:0,
-e:"سرعت مشتق مکان است: v=3t²-12t+9. در t=2 داریم v=12-24+9=-3 متر بر ثانیه."
+e:"برای دو مسافت مساوی، تندی متوسط برابر میانگین هارمونیک دو سرعت است: ۲×۲۰×۳۰÷(۲۰+۳۰)=۲۴ متر بر ثانیه."
 },
-
 {
-q:"۱۳. خودرویی نصف مسافت یک مسیر مستقیم را با سرعت ۲۰ و نصف دیگر را با سرعت ۳۰ متر بر ثانیه می‌پیماید. اندازه سرعت متوسط در کل مسیر چقدر است؟",
-o:["۲۴ متر بر ثانیه","۲۵ متر بر ثانیه","۲۶ متر بر ثانیه","۲۸ متر بر ثانیه"],
-a:0,
-e:"برای مسافت‌های مساوی، سرعت متوسط برابر 2v1v2/(v1+v2) است. بنابراین (2×20×30)/(20+30)=24 متر بر ثانیه."
-},
-
-{
-q:"۱۴. قطاری به طول ۱۰۰ متر با سرعت ثابت ۲۰ متر بر ثانیه از کنار یک تیر برق عبور می‌کند. مدت زمانی که طول می‌کشد قطار کاملاً از کنار تیر عبور کند چقدر است؟",
+q:"۱۴. قطاری با سرعت ثابت ۲۰ متر بر ثانیه از کنار یک تیر برق عبور می‌کند. اگر طول قطار ۱۰۰ متر باشد، زمان عبور کامل قطار از کنار تیر چقدر است؟",
 o:["۲ ثانیه","۴ ثانیه","۵ ثانیه","۱۰ ثانیه"],
 a:2,
-e:"برای عبور کامل از تیر، قطار باید به اندازه طول خود یعنی ۱۰۰ متر حرکت کند. زمان برابر 100/20=5 ثانیه است."
+e:"برای عبور کامل از کنار تیر، قطار باید به اندازه طول خود حرکت کند. زمان برابر ۱۰۰÷۲۰=۵ ثانیه است."
 },
-
 {
-q:"۱۵. مکان متحرکی در SI از رابطه x=3t²-2t+1 به دست می‌آید. شتاب متحرک در هر لحظه چقدر است؟",
+q:"۱۵. مکان متحرکی در SI از رابطه x=3t²−2t+1 به دست می‌آید. شتاب متحرک در هر لحظه چقدر است؟",
 o:["۳ متر بر مجذور ثانیه","۶ متر بر مجذور ثانیه","۸ متر بر مجذور ثانیه","۱۰ متر بر مجذور ثانیه"],
 a:1,
-e:"سرعت با مشتق مکان برابر v=6t-2 است. مشتق سرعت، شتاب را می‌دهد: a=6 متر بر مجذور ثانیه."
+e:"سرعت با مشتق مکان برابر v=6t−2 است. مشتق سرعت، شتاب را می‌دهد: a=6 متر بر مجذور ثانیه."
 }
 ];
+
 let current=0;
 let answers=Array(questions.length).fill(-1);
 let marked=Array(questions.length).fill(false);
 let remaining=20*60;
-let clock=null;
+let timerInterval=null;
 let finished=false;
 
-function toPersian(n){
- return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-}
-
 function startExam(){
- document.getElementById("startPanel").style.display="none";
- document.getElementById("examPanel").style.display="block";
+ document.getElementById("startPage").classList.add("hidden");
+ document.getElementById("examPage").classList.remove("hidden");
  showQuestion();
- showNavigation();
  updateTimer();
- clock=setInterval(()=>{
+ timerInterval=setInterval(()=>{
+  if(finished)return;
   remaining--;
   updateTimer();
-  if(remaining<=0) finishExam(true);
+  if(remaining<=0)finishExam();
  },1000);
 }
 
 function updateTimer(){
  let m=Math.floor(remaining/60);
  let s=remaining%60;
- document.getElementById("timer").innerText=
- toPersian(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));
+ document.getElementById("timer").textContent=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
 
 function showQuestion(){
  let q=questions[current];
- document.getElementById("questionText").innerText=q.q;
- document.getElementById("progressText").innerText=
- "سؤال "+toPersian(current+1)+" از "+toPersian(questions.length);
-
- document.getElementById("progressBar").style.width=
- ((current+1)/questions.length*100)+"%";
-
- let box=document.getElementById("options");
- box.innerHTML="";
-
+ document.getElementById("questionNumber").textContent=current+1;
+ document.getElementById("questionText").textContent=q.q;
+ let html="";
  q.o.forEach((option,i)=>{
-  let b=document.createElement("button");
-  b.className="option"+(answers[current]===i?" selected":"");
-  b.innerText=["الف) ","ب) ","ج) ","د) "][i]+option;
-  b.onclick=()=>{
-   if(finished)return;
-   answers[current]=i;
-   showQuestion();
-   showNavigation();
-  };
-  box.appendChild(b);
+  html+=`<label class="option">
+   <input type="radio" name="answer" value="${i}"
+   ${answers[current]===i?"checked":""}
+   onchange="selectAnswer(${i})">
+   ${option}
+  </label>`;
  });
-
- document.getElementById("markText").innerText=
- marked[current]?"این سؤال برای بررسی مجدد علامت‌گذاری شده است.":"";
-
- document.getElementById("markButton").innerText=
- marked[current]?"حذف علامت‌گذاری":"علامت‌گذاری برای بررسی";
+ document.getElementById("options").innerHTML=html;
+ document.getElementById("prevBtn").disabled=current===0;
+ document.getElementById("nextBtn").disabled=current===questions.length-1;
+ document.getElementById("markStatus").textContent=
+  marked[current]?"★ این سؤال علامت‌گذاری شده است":"";
 }
 
-function showNavigation(){
- let box=document.getElementById("questionNav");
- box.innerHTML="";
-
- questions.forEach((q,i)=>{
-  let b=document.createElement("button");
-  b.className="nav-btn";
-  b.innerText=toPersian(i+1);
-
-  if(answers[i]!==-1)b.classList.add("done");
-  if(marked[i])b.classList.add("marked");
-  if(current===i)b.classList.add("current");
-
-  b.onclick=()=>{
-   current=i;
-   showQuestion();
-   showNavigation();
-  };
-  box.appendChild(b);
- });
+function selectAnswer(i){answers[current]=i;}
+function nextQuestion(){
+ if(current<questions.length-1){current++;showQuestion();}
 }
-
-function move(step){
- let next=current+step;
- if(next<0||next>=questions.length)return;
- current=next;
- showQuestion();
- showNavigation();
+function previousQuestion(){
+ if(current>0){current--;showQuestion();}
 }
-
 function toggleMark(){
  marked[current]=!marked[current];
  showQuestion();
- showNavigation();
 }
 
-function finishExam(fromTimer=false){
+function finishExam(){
  if(finished)return;
-
- if(!fromTimer){
-  let yes=confirm("آیا مطمئن هستید که می‌خواهید آزمون را پایان دهید؟");
-  if(!yes)return;
- }
-
+ if(remaining>0 && !confirm("آیا از پایان آزمون مطمئن هستید؟"))return;
  finished=true;
- clearInterval(clock);
-
- let correct=0,wrong=0,empty=0;
-
+ clearInterval(timerInterval);
+ let correct=0,wrong=0,blank=0;
  questions.forEach((q,i)=>{
-  if(answers[i]===-1)empty++;
+  if(answers[i]===-1)blank++;
   else if(answers[i]===q.a)correct++;
   else wrong++;
  });
-
  let score=correct*3-wrong;
- let percent=score/(questions.length*3)*100;
-
- document.getElementById("examPanel").style.display="none";
- document.getElementById("resultPanel").style.display="block";
-
- document.getElementById("correctCount").innerText=toPersian(correct);
- document.getElementById("wrongCount").innerText=toPersian(wrong);
- document.getElementById("emptyCount").innerText=toPersian(empty);
- document.getElementById("percentage").innerText=
- toPersian(percent.toFixed(1))+"٪";
-
- document.getElementById("scoreDetail").innerText=
- "امتیاز خام: "+toPersian(score)+" از "+toPersian(questions.length*3);
-
- document.getElementById("candidateResult").innerText=
- fromTimer?"زمان آزمون به پایان رسید. کارنامه شما آماده است.":"آزمون با موفقیت پایان یافت.";
-
- let review=document.getElementById("review");
- review.innerHTML="";
-
+ let percent=(correct/15*100).toFixed(1);
+ document.getElementById("examPage").classList.add("hidden");
+ document.getElementById("resultPage").classList.remove("hidden");
+ document.getElementById("score").textContent="نمره: "+score+" از ۴۵";
+ document.getElementById("correctCount").textContent="پاسخ صحیح: "+correct;
+ document.getElementById("wrongCount").textContent="پاسخ غلط: "+wrong;
+ document.getElementById("blankCount").textContent="بدون پاسخ: "+blank;
+ document.getElementById("percent").textContent="درصد پاسخ‌های صحیح: "+percent+"٪";
+ let html="";
  questions.forEach((q,i)=>{
-  let div=document.createElement("div");
-  div.className="review-item";
-
-  let status;
-  if(answers[i]===-1)status="بدون پاسخ";
-  else if(answers[i]===q.a)status="پاسخ صحیح";
-  else status="پاسخ غلط";
-
-  let chosen=answers[i]===-1?
-   "بدون پاسخ":
-   ["الف","ب","ج","د"][answers[i]]+" ـ "+q.o[answers[i]];
-
-  let right=["الف","ب","ج","د"][q.a]+" ـ "+q.o[q.a];
-
-  let title=document.createElement("strong");
-  title.innerText=toPersian(i+1)+". "+q.q;
-  div.appendChild(title);
-
-  let state=document.createElement("p");
-  state.className=answers[i]===-1?"":(answers[i]===q.a?"correct":"wrong");
-  state.innerText=status;
-  div.appendChild(state);
-
-  let answer=document.createElement("p");
-  answer.innerText="پاسخ شما: "+chosen;
-  div.appendChild(answer);
-
-  let correctAnswer=document.createElement("p");
-  correctAnswer.className="correct";
-  correctAnswer.innerText="گزینه صحیح: "+right;
-  div.appendChild(correctAnswer);
-
-  let explanation=document.createElement("div");
-  explanation.className="explanation";
-  explanation.innerText="توضیح: "+q.e;
-  div.appendChild(explanation);
-
-  review.appendChild(div);
+  let user=answers[i];
+  let status=user===-1?"بدون پاسخ":user===q.a?"پاسخ صحیح":"پاسخ غلط";
+  let cls=user===-1?"":user===q.a?"correct":"wrong";
+  html+=`<div class="review-item">
+   <b>${q.q}</b>
+   <p class="${cls}">${status}</p>
+   <p>پاسخ شما: ${user===-1?"انتخاب نشده":q.o[user]}</p>
+   <p class="correct">پاسخ درست: ${q.o[q.a]}</p>
+   <div class="explanation">${q.e}</div>
+  </div>`;
  });
-
- window.scrollTo(0,0);
+ document.getElementById("review").innerHTML=html;
 }
 </script>
 </body>
 </html>
+
