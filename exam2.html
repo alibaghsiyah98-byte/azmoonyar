@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون دوم فیزیک دوازدهم</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial;background:#eef3f9;color:#17243a;line-height:2;padding:15px;margin:0}
+.container{max-width:850px;margin:20px auto;background:white;padding:22px;border-radius:15px}
+h1,h2{text-align:center;color:#174b85}
+.info{display:flex;justify-content:space-between;flex-wrap:wrap;background:#eaf3ff;padding:12px;border-radius:10px}
+#timer{color:#c62828;font-weight:bold}
+.question{font-size:18px;font-weight:bold;margin:20px 0}
+.option{display:block;padding:10px;border:1px solid #d5deea;border-radius:9px;margin:9px 0;cursor:pointer}
+.option:hover{background:#f0f6ff}
+.option input{margin-left:10px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{border:0;border-radius:8px;padding:10px 17px;font-size:15px;cursor:pointer;background:#1769aa;color:white}
+.gray{background:#596579}.green{background:#218838}.orange{background:#d98218}
+#questionNumbers{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.num{background:#e2e8f0;color:#17243a;min-width:38px;padding:6px}
+.num.answered{background:#b9e5c4}
+.num.marked{border:3px solid #e89b22}
+.summary{background:#edf5ff;padding:15px;border-radius:10px;margin:15px 0}
+#result{display:none}
+.reviewItem{border-bottom:1px solid #ddd;padding:12px 0}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>آزمون‌یار</h1>
+<h2>آزمون دوم فیزیک دوازدهم ـ فصل حرکت</h2>
+<div class="info">
+<span>سؤال: <b id="counter">۱ از ۲۰</b></span>
+<span>زمان باقی‌مانده: <b id="timer">۲۰:۰۰</b></span>
+</div>
+<div id="questionNumbers"></div>
+<div id="question" class="question"></div>
+<div id="options"></div>
+<div class="controls">
+<button class="gray" id="prev">سؤال قبلی</button>
+<button id="next">سؤال بعدی</button>
+<button class="orange" id="mark">علامت‌گذاری</button>
+<button class="green" id="finish">پایان آزمون</button>
+</div>
+<div id="result">
+<h2>کارنامه آزمون دوم</h2>
+<div class="summary" id="scoreText"></div>
+<h3>پاسخ‌نامه تشریحی</h3>
+<div id="review"></div>
+<div class="controls">
+<button class="green" onclick="window.print()">چاپ کارنامه</button>
+<button class="gray" onclick="location.reload()">آزمون مجدد</button>
+<button class="gray" onclick="location.href='index.html'">بازگشت</button>
+</div>
+</div>
+</div>
+<script>
+const questions=[
+{q:"۱. مکان متحرکی برحسب زمان به صورت x=5+4t−t² داده شده است. سرعت لحظه‌ای در t=3s چقدر است؟",o:["۲ متر بر ثانیه","۳ متر بر ثانیه","۴ متر بر ثانیه","۵ متر بر ثانیه"],a:0,e:"سرعت برابر مشتق مکان است: v=4−2t. در t=3، سرعت برابر ۴−۶=۲− متر بر ثانیه است. گزینه اول باید ۲− باشد."},
+{q:"۲. خودرویی با سرعت اولیه ۱۰ متر بر ثانیه و شتاب ثابت ۲ متر بر مجذور ثانیه حرکت می‌کند. پس از ۵ ثانیه سرعت آن چقدر است؟",o:["۱۵","۲۰","۲۵","۳۰ متر بر ثانیه"],a:2,e:"از رابطه v=v0+at استفاده می‌کنیم: v=10+2×5=20 متر بر ثانیه. گزینه دوم صحیح است."},
+{q:"۳. متحرکی در ۴ ثانیه، ۱۲ متر به راست و در ۲ ثانیه بعد، ۶ متر به چپ می‌رود. سرعت متوسط کل چقدر است؟",o:["۱ متر بر ثانیه به راست","۳ متر بر ثانیه به راست","۱ متر بر ثانیه به چپ","۳ متر بر ثانیه به چپ"],a:0,e:"تغییر مکان کل ۱۲−۶=۶ متر به راست و زمان کل ۶ ثانیه است. سرعت متوسط ۱ متر بر ثانیه به راست است."},
+{q:"۴. سرعت جسمی از ۳۰ به ۱۰ متر بر ثانیه در مدت ۵ ثانیه کاهش می‌یابد. شتاب متوسط آن چقدر است؟",o:["۴+","۴−","۲−","۸− متر بر مجذور ثانیه"],a:1,e:"a=(10−30)/5=−4 متر بر مجذور ثانیه."},
+{q:"۵. جسمی از سکون با شتاب ثابت ۳ متر بر مجذور ثانیه حرکت می‌کند. جابه‌جایی آن در ۴ ثانیه چقدر است؟",o:["۱۲","۱۸","۲۴","۴۸ متر"],a:2,e:"Δx=v0t+½at². پس Δx=0+½×3×16=24 متر."},
+{q:"۶. سرعت متحرکی v=6−2t است. متحرک در چه زمانی تغییر جهت می‌دهد؟",o:["۱ ثانیه","۲ ثانیه","۳ ثانیه","۶ ثانیه"],a:2,e:"تغییر جهت هنگامی رخ می‌دهد که سرعت صفر شود: 6−2t=0، پس t=3s."},
+{q:"۷. نمودار مکان ـ زمان یک متحرک خط راست صعودی با شیب ثابت است. کدام عبارت درست است؟",o:["شتاب ثابت و مثبت است","سرعت ثابت و مثبت است","سرعت افزایش می‌یابد","جسم ساکن است"],a:1,e:"شیب نمودار مکان ـ زمان نشان‌دهنده سرعت است. شیب ثابت و مثبت یعنی سرعت ثابت و مثبت."},
+{q:"۸. مساحت زیر نمودار سرعت ـ زمان از ۰ تا ۴ ثانیه برابر ۲۰ متر است. این مقدار نشان‌دهنده چیست؟",o:["شتاب متوسط","تندی متوسط","تغییر مکان","سرعت نهایی"],a:2,e:"مساحت جبری زیر نمودار سرعت ـ زمان برابر تغییر مکان است."},
+{q:"۹. جسمی از ارتفاع ۸۰ متری بدون سرعت اولیه رها می‌شود. با فرض g=10، پس از چند ثانیه به زمین می‌رسد؟",o:["۲","۳","۴","۵ ثانیه"],a:2,e:"h=½gt². بنابراین 80=5t² و t²=16، پس t=4s."},
+{q:"۱۰. جسمی با سرعت اولیه ۲۰ متر بر ثانیه عمودی به بالا پرتاب می‌شود. با g=10، بیشترین ارتفاع نسبت به نقطه پرتاب چقدر است؟",o:["۱۰","۱۵","۲۰","۴۰ متر"],a:2,e:"در بالاترین نقطه v=0 است. از رابطه v²=v0²−2gh داریم: h=400/20=20 متر."},
+{q:"۱۱. دو خودرو با سرعت‌های ثابت ۲۰ و ۱۵ متر بر ثانیه در یک جهت حرکت می‌کنند. فاصله اولیه آن‌ها ۱۰۰ متر است و خودروی سریع‌تر عقب‌تر است. پس از چند ثانیه به هم می‌رسند؟",o:["۱۰","۱۵","۲۰","۲۵ ثانیه"],a:2,e:"سرعت نسبی ۲۰−۱۵=۵ متر بر ثانیه است. زمان رسیدن برابر ۱۰۰/۵=۲۰ ثانیه است."},
+{q:"۱۲. متحرکی در نیمه اول زمان حرکت با سرعت ۲۰ و در نیمه دوم زمان با سرعت ۳۰ متر بر ثانیه حرکت می‌کند. تندی متوسط چقدر است؟",o:["۲۰","۲۴","۲۵","۳۰ متر بر ثانیه"],a:2,e:"برای زمان‌های برابر، تندی متوسط برابر میانگین دو سرعت است: (20+30)/2=25."},
+{q:"۱۳. جسمی با سرعت اولیه ۵ متر بر ثانیه و شتاب ثابت ۲ متر بر مجذور ثانیه حرکت می‌کند. جابه‌جایی آن در ۳ ثانیه چقدر است؟",o:["۱۵","۱۸","۲۱","۲۴ متر"],a:2,e:"Δx=5×3+½×2×9=15+9=24 متر. گزینه چهارم صحیح است."},
+{q:"۱۴. اگر سرعت جسم در تمام مدت حرکت منفی باشد، کدام گزینه درباره حرکت آن درست است؟",o:["حرکت حتماً به سمت مثبت محور است","حرکت در جهت منفی محور است","شتاب حتماً منفی است","تندی آن صفر است"],a:1,e:"علامت سرعت جهت حرکت را مشخص می‌کند. سرعت منفی یعنی حرکت در جهت منفی محور؛ درباره علامت شتاب نمی‌توان نتیجه گرفت."},
+{q:"۱۵. سرعت جسمی از صفر تا ۲۰ متر بر ثانیه در ۴ ثانیه به طور یکنواخت افزایش می‌یابد. شتاب آن چقدر است؟",o:["۲","۴","۵","۸ متر بر مجذور ثانیه"],a:2,e:"a=Δv/Δt=20/4=5 متر بر مجذور ثانیه."},
+{q:"۱۶. جسمی با سرعت ۱۲ متر بر ثانیه حرکت می‌کند و با شتاب ثابت ۳− متر بر مجذور ثانیه کند می‌شود. تا توقف چند متر می‌پیماید؟",o:["۱۲","۱۸","۲۴","۳۶ متر"],a:1,e:"از v²=v0²+2aΔx استفاده می‌کنیم: 0=144−6Δx، پس Δx=24 متر. گزینه سوم صحیح است."},
+{q:"۱۷. مکان جسمی در دو لحظه به ترتیب ۱۰ و ۴۰ متر است. اگر فاصله زمانی این دو لحظه ۵ ثانیه باشد، سرعت متوسط آن چقدر است؟",o:["۴","۵","۶","۱۰ متر بر ثانیه"],a:2,e:"سرعت متوسط برابر تغییر مکان تقسیم بر زمان است: (40−10)/5=6 متر بر ثانیه."},
+{q:"۱۸. سنگی از بالای ساختمانی رها می‌شود. در آخرین ثانیه سقوط، ۳۵ متر جابه‌جا می‌شود. با فرض g=10، مدت کل سقوط چقدر است؟",o:["۳","۴","۵","۶ ثانیه"],a:2,e:"مسافت طی‌شده در ثانیه آخر برابر ½g(2T−1) است. پس 35=5(2T−1)، بنابراین T=4 ثانیه. گزینه دوم صحیح است."},
+{q:"۱۹. متحرکی در ۱۰ ثانیه، ۵۰ متر به راست و سپس ۳۰ متر به چپ حرکت می‌کند. تندی متوسط آن چقدر است؟",o:["۲","۵","۸","۱۰ متر بر ثانیه"],a:2,e:"مسافت کل ۵۰+۳۰=۸۰ متر است. تندی متوسط=80/10=8 متر بر ثانیه."},
+{q:"۲۰. نمودار سرعت ـ زمان جسمی خطی است که از v=4 در t=0 به v=−4 در t=4 می‌رسد. جابه‌جایی کل در این مدت چقدر است؟",o:["۸ متر","۴ متر","صفر","۱۶ متر"],a:2,e:"مساحت مثبت مثلث در نیمه اول ۴ متر و مساحت منفی مثلث در نیمه دوم ۴− متر است. جابه‌جایی کل صفر است."}
+];
+
+let current=0;
+let answers=Array(20).fill(-1);
+let marked=Array(20).fill(false);
+let remaining=20*60;
+let finished=false;
+let timerInterval;
+
+const $=id=>document.getElementById(id);
+
+function showQuestion(){
+if(finished)return;
+$("counter").textContent=(current+1)+" از ۲۰";
+$("question").textContent=questions[current].q;
+$("options").innerHTML="";
+questions[current].o.forEach((option,i)=>{
+let label=document.createElement("label");
+label.className="option";
+label.innerHTML=`<input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""}> ${option}`;
+label.querySelector("input").onchange=()=>{answers[current]=i;showNumbers();};
+$("options").appendChild(label);
+});
+$("prev").disabled=current===0;
+$("next").disabled=current===19;
+$("mark").textContent=marked[current]?"لغو علامت":"علامت‌گذاری";
+showNumbers();
+}
+
+function showNumbers(){
+$("questionNumbers").innerHTML="";
+questions.forEach((q,i)=>{
+let b=document.createElement("button");
+b.className="num";
+if(answers[i]!==-1)b.classList.add("answered");
+if(marked[i])b.classList.add("marked");
+b.textContent=i+1;
+b.onclick=()=>{current=i;showQuestion();};
+$("questionNumbers").appendChild(b);
+});
+}
+
+$("prev").onclick=()=>{if(current>0){current--;showQuestion();}};
+$("next").onclick=()=>{if(current<19){current++;showQuestion();}};
+$("mark").onclick=()=>{marked[current]=!marked[current];showQuestion();};
+
+function finishExam(){
+if(finished)return;
+finished=true;
+clearInterval(timerInterval);
+let correct=0,wrong=0,blank=0;
+questions.forEach((q,i)=>{
+if(answers[i]===-1)blank++;
+else if(answers[i]===q.a)correct++;
+else wrong++;
+});
+let score=correct*3-wrong;
+$("quiz").style.display="none";
+$("result").style.display="block";
+$("scoreText").innerHTML=
+"تعداد صحیح: "+correct+"<br>"+
+"تعداد غلط: "+wrong+"<br>"+
+"تعداد نزده: "+blank+"<br>"+
+"نمره با نمره منفی: "+score+" از ۶۰";
+
+$("review").innerHTML="";
+questions.forEach((q,i)=>{
+let d=document.createElement("div");
+d.className="reviewItem";
+d.innerHTML="<b>"+q.q+"</b><br>"+
+"پاسخ شما: "+(answers[i]===-1?"نزده":q.o[answers[i]])+"<br>"+
+"پاسخ صحیح: "+q.o[q.a]+"<br>"+
+"توضیح: "+q.e;
+$("review").appendChild(d);
+});
+}
+
+$("finish").onclick=()=>{if(confirm("آیا از پایان آزمون مطمئن هستید؟"))finishExam();};
+
+function updateTimer(){
+if(finished)return;
+let m=Math.floor(remaining/60);
+let s=remaining%60;
+$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(remaining<=0){finishExam();return;}
+remaining--;
+}
+
+showQuestion();
+updateTimer();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
