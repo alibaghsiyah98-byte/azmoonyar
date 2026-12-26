@@ -34,7 +34,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <div class="container">
 <h1>آزمون‌یار</h1>
 <h2>آزمون فیزیک دوازدهم ـ فصل حرکت</h2>
-
+<button onclick="location.href='exam2.html'">آزمون دوم</button>
 <div id="quiz">
 <div class="info">
 <span>سؤال: <b id="counter">۱ از ۱۵</b></span>
