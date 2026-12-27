@@ -7,27 +7,41 @@
 <title>آزمون‌یار فیزیک دوازدهم</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:15px;font-family:Tahoma,Arial,sans-serif;background:#eef3f9;color:#17243a;line-height:2}
-.container{max-width:850px;margin:20px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 18px #0001}
+body{margin:0;padding:18px;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#e8f2ff,#f7faff);color:#17243a;line-height:2;min-height:100vh}*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#e8f2ff,#f7faff);color:#17243a;line-height:2;min-height:100vh}
+.container{max-width:850px;margin:24px auto;background:#fff;padding:26px;border-radius:22px;box-shadow:0 10px 30px rgba(23,75,133,.12);border:1px solid #e1ebf7}
 h1,h2{text-align:center;color:#174b85}
-.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#eaf3ff;padding:12px;border-radius:10px;margin-bottom:18px}
+h1{font-size:30px;margin:8px 0 12px}
+h2{font-size:21px;margin:8px 0 22px}
+.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#eaf3ff;padding:14px 16px;border:1px solid #d8e8fb;border-radius:14px;margin-bottom:18px}
 #timer{font-weight:bold;color:#c62828}
-.question{font-size:18px;font-weight:bold;margin:20px 0}
-.option{display:block;padding:10px 13px;border:1px solid #d5deea;border-radius:9px;margin:9px 0;cursor:pointer}
-.option:hover{background:#f0f6ff}
+.question{font-size:19px;font-weight:bold;margin:22px 0}
+.option{display:block;padding:12px 15px;border:1px solid #d5deea;border-radius:12px;margin:10px 0;cursor:pointer;transition:background .2s,border-color .2s}
+.option:hover{background:#f0f6ff;border-color:#78aee5}
 .option input{margin-left:10px}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-button{border:0;border-radius:8px;padding:10px 17px;font-size:15px;cursor:pointer;background:#1769aa;color:white}
-button:disabled{opacity:.4;cursor:not-allowed}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{border:0;border-radius:12px;padding:12px 20px;font-size:16px;font-family:Tahoma,Arial,sans-serif;cursor:pointer;background:#1769aa;color:white;transition:transform .15s,filter .15s;box-shadow:0 3px 8px rgba(23,105,170,.15)}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .green{background:#218838}
 .orange{background:#d98218}
 .gray{background:#596579}
-.summary{background:#edf5ff;padding:15px;border-radius:10px;margin:15px 0}
+.summary{background:#edf5ff;padding:17px;border-radius:14px;margin:16px 0;border:1px solid #d8e8fb}
 #result{display:none}
-#questionNumbers{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
-.num{background:#e2e8f0;color:#17243a;min-width:38px;padding:6px}
+#questionNumbers{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.num{background:#e2e8f0;color:#17243a;min-width:40px;padding:7px;border-radius:9px}
 .num.answered{background:#b9e5c4}
 .num.marked{border:3px solid #e89b22}
+@media(max-width:600px){body{padding:8px}.container{margin:8px auto;padding:16px;border-radius:16px}h1{font-size:25px}h2{font-size:18px}.question{font-size:17px}button{padding:11px 14px;font-size:14px}}
+.orange{background:#d98218}
+.gray{background:#596579}
+.summary{background:#edf5ff;padding:17px;border-radius:14px;margin:16px 0;border:1px solid #d8e8fb}
+#result{display:none}
+#questionNumbers{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.num{background:#e2e8f0;color:#17243a;min-width:40px;padding:7px;border-radius:9px}
+.num.answered{background:#b9e5c4}
+.num.marked{border:3px solid #e89b22}
+@media(max-width:600px){body{padding:8px}.container{margin:8px auto;padding:16px;border-radius:16px}h1{font-size:25px}h2{font-size:18px}.question{font-size:17px}button{padding:11px 14px;font-size:14px}}
 </style>
 </head>
 <body>
